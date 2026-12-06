@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名古屋・高山 五天四夜</title>
+<style>
+:root{
+  --bg:#f6f3ee; --card:#ffffff; --ink:#1c1f24; --sub:#4a4f57; --line:#e3ddd3;
+  --navy:#1f3a5f; --navy-soft:#e6edf6;
+  --amber:#8a5a00; --amber-soft:#fbefd6;
+  --green:#1d6b3a; --green-soft:#e2f2e6;
+  --red:#a3261b; --red-soft:#fbe5e2;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  font-size:19px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--navy)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- 封面 ---------- */
+header.hero{background:var(--navy);color:#fff;padding:36px 0 28px}
+.hero h1{font-size:40px;line-height:1.25;margin:0 0 8px;letter-spacing:1px}
+.hero p{margin:0;font-size:19px;opacity:.92}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.fact{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:15px;opacity:.8;font-weight:500}
+.fact span{font-size:20px;font-weight:700}
+.fact small{display:block;font-size:15px;opacity:.85}
+
+/* ---------- 置頂導覽 ---------- */
+nav.days{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.days .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.days .wrap::-webkit-scrollbar{display:none}
+nav.days a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--card);
+  border:2px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;min-width:76px;line-height:1.3}
+nav.days a b{display:block;font-size:20px}
+nav.days a small{font-size:14px;color:var(--sub)}
+nav.days a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+nav.days a.on small{color:#dfe7f2}
+nav.days a.extra{background:var(--green-soft);border-color:#bfe0c8}
+
+/* ---------- 區塊 ---------- */
+section.day{padding:28px 0 8px}
+.dayhead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.dayhead .date{font-size:46px;font-weight:800;line-height:1;color:var(--navy)}
+.dayhead .wk{font-size:20px;color:var(--sub)}
+.dayhead h2{flex-basis:100%;margin:6px 0 0;font-size:27px;line-height:1.35}
+.pill{display:inline-block;font-size:15px;font-weight:700;border-radius:999px;padding:2px 12px;margin-right:6px}
+.p-ngo{background:var(--navy-soft);color:var(--navy)}
+.p-tky{background:var(--amber-soft);color:var(--amber)}
+.p-veg{background:var(--green-soft);color:var(--green)}
+.p-new{background:var(--red-soft);color:var(--red)}
+
+.summary{background:var(--card);border-radius:var(--radius);padding:16px 18px;margin:14px 0;border:1px solid var(--line)}
+.summary h3{margin:0 0 6px;font-size:18px;color:var(--sub);font-weight:600}
+.summary ul{margin:0;padding-left:1.2em}
+.summary li{margin:2px 0}
+
+/* 時間軸 */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:73px;top:10px;bottom:10px;width:3px;background:var(--line);border-radius:3px}
+.tl li{position:relative;display:grid;grid-template-columns:62px 1fr;gap:22px;padding:10px 0}
+.tl .t{font-size:20px;font-weight:800;text-align:right;color:var(--navy);padding-top:2px;line-height:1.4}
+.tl .t small{display:block;font-size:13px;font-weight:600;color:var(--sub)}
+.tl li::after{content:"";position:absolute;left:68px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--navy)}
+.tl li.move::after{border-color:#8a96a8}
+.tl li.eat::after{border-color:var(--green)}
+.tl li.stay::after{border-color:var(--amber)}
+.box{background:var(--card);border-radius:14px;padding:12px 16px;border:1px solid var(--line)}
+.box h4{margin:0;font-size:21px;line-height:1.4}
+.box p{margin:4px 0 0;color:var(--sub);font-size:18px}
+.tl li.move .box{background:transparent;border:1px dashed #c9c2b6}
+.tl li.move .box h4{font-size:19px;font-weight:600}
+.tl li.eat .box{border-left:6px solid var(--green)}
+.tl li.stay .box{background:var(--amber-soft);border-color:#efdcae}
+.tag{display:inline-block;font-size:14px;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:3px}
+.tag.jr{color:var(--navy)} .tag.bus{color:#6b4aa0} .tag.fly{color:#0f6b78} .tag.veg{color:var(--green);background:var(--green-soft)}
+.btns{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-size:16px;font-weight:700;padding:6px 14px;border-radius:10px;background:var(--navy-soft);color:var(--navy)}
+.btn.g{background:var(--green-soft);color:var(--green)}
+
+.note{border-radius:14px;padding:12px 16px;margin:12px 0;font-size:18px}
+.note b{display:block;margin-bottom:2px}
+.note.warn{background:var(--red-soft);color:#5e1a13}
+.note.tip{background:var(--amber-soft);color:#4d3600}
+.note.info{background:var(--navy-soft);color:#16304f}
+.note ul{margin:4px 0 0;padding-left:1.2em}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:19px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--navy)}
+details[open] summary::after{content:"－"}
+details .in{padding:0 16px 14px;font-size:18px}
+
+/* 餐廳 */
+.area{margin:22px 0 6px;font-size:24px}
+.rest{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);padding:16px 18px;margin:12px 0}
+.rest h4{margin:0;font-size:22px;line-height:1.35}
+.rest .jp{font-size:16px;color:var(--sub);font-weight:500}
+.rest .when{font-size:16px;color:var(--navy);font-weight:700;margin-top:2px}
+.rest dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:18px}
+.rest dt{font-weight:700;color:var(--sub);white-space:nowrap}
+.rest dd{margin:0}
+.lvl{display:inline-block;font-size:14px;font-weight:700;padding:1px 10px;border-radius:999px;margin-left:4px;vertical-align:3px}
+.lvl.a{background:var(--green);color:#fff}
+.lvl.b{background:var(--green-soft);color:var(--green)}
+.lvl.c{background:#eee;color:#555}
+
+
+/* 餐廳選項 */
+.opts{margin-top:10px;display:grid;gap:10px}
+.opt{display:block;background:#fafaf7;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rk{font-size:14px;font-weight:800;border-radius:8px;padding:2px 8px;display:inline-block;white-space:nowrap;margin-bottom:4px}
+.rk.r1{background:var(--green);color:#fff}
+.rk.r2{background:var(--green-soft);color:var(--green)}
+.rk.r3{background:#ececec;color:#555}
+.rk.split{background:var(--amber-soft);color:var(--amber)}
+.tag.ok{color:#fff;background:var(--red);border-color:var(--red)}
+.opt .on{font-size:19px;font-weight:800;line-height:1.4;color:var(--ink)}
+.opt p{margin:4px 0 0;font-size:17px}
+.opt .vg{color:#1f3d2a}
+.opt .mt{color:var(--sub);font-size:15px}
+.opt .btns{margin-top:6px}
+
+/* 左右切換餐廳 */
+.car{margin-top:10px}
+.carbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cbtn{font:inherit;font-size:16px;font-weight:800;color:var(--navy);background:var(--navy-soft);border:0;border-radius:10px;padding:8px 12px;min-width:92px;cursor:pointer}
+.cbtn:disabled{opacity:.35;cursor:default}
+.cnt{font-size:16px;color:var(--sub);white-space:nowrap}
+.cnt b{color:var(--ink);font-size:18px}
+.car .opts{transition:height .25s;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:0;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.car .opts::-webkit-scrollbar{display:none}
+.car .opt{flex:0 0 100%;scroll-snap-align:start}
+/* 日文卡 */
+.cards{display:grid;gap:12px}
+.jcard{background:#fff;border:3px solid var(--green);border-radius:var(--radius);padding:16px 18px;cursor:pointer}
+.jcard .zh{font-size:16px;color:var(--sub)}
+.jcard .ja{font-size:24px;font-weight:700;line-height:1.55;margin-top:4px}
+.jcard .hint{font-size:14px;color:var(--green);font-weight:700;margin-top:6px}
+#overlay{position:fixed;inset:0;background:#fff;z-index:99;display:none;align-items:center;justify-content:center;padding:28px;text-align:center}
+#overlay.show{display:flex}
+#overlay .ja{font-size:clamp(30px,8vw,52px);font-weight:800;line-height:1.6;color:#111}
+#overlay .close{position:absolute;top:16px;right:16px;font-size:20px;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:10px 18px}
+
+/* 住宿 / 費用 */
+table.cost{width:100%;border-collapse:collapse;font-size:18px;background:var(--card);border-radius:14px;overflow:hidden}
+table.cost td{padding:10px 14px;border-bottom:1px solid var(--line)}
+table.cost td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cost tr.sum td{font-weight:800}
+.stay2{display:grid;gap:12px}
+footer{padding:30px 0 60px;color:var(--sub);font-size:15px}
+
+@media (max-width:480px){
+  body{font-size:18px}
+  .hero h1{font-size:34px}
+  .tl::before{left:63px}
+  .tl li{grid-template-columns:54px 1fr;gap:20px}
+  .tl li::after{left:58px}
+  .tl .t{font-size:18px}
+  .dayhead .date{font-size:40px}
+}
+@media print{nav.days{display:none} details{break-inside:avoid} details .in{display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>名古屋・高山<br>五天四夜</h1>
+    <p>吉卜力公園、高山老街、白川鄉合掌村。<br>每天的行程、要搭的車、吃飯的地方（含素食），都在這一頁。</p>
+    <div class="facts">
+      <div class="fact"><b>去程</b><span>IT 206</span><small>12/9（三）08:45 → 12:25</small></div>
+      <div class="fact"><b>回程</b><span>IT 207</span><small>12/13（日）19:40 → 22:15</small></div>
+      <div class="fact"><b>住宿</b><span>2 間飯店</span><small>名古屋 4 晚・高山 1 晚</small></div>
+      <div class="fact"><b>天氣</b><span>很冷</span><small>名古屋 5–12°C・高山白川鄉 0°C 上下，可能下雪</small></div>
+    </div>
+  </div>
+</header>
+
+<nav class="days" aria-label="跳到某一天">
+  <div class="wrap">
+    <a href="#d1"><b>12/9</b><small>週三・名古屋</small></a>
+    <a href="#d2"><b>12/10</b><small>週四・吉卜力</small></a>
+    <a href="#d3"><b>12/11</b><small>週五・高山</small></a>
+    <a href="#d4"><b>12/12</b><small>週六・合掌村</small></a>
+    <a href="#d5"><b>12/13</b><small>週日・榮・回家</small></a>
+    <a href="#veg" class="extra"><b>吃素</b><small>日文卡</small></a>
+    <a href="#stay" class="extra"><b>住宿</b><small>2 間飯店</small></a>
+    <a href="#trans" class="extra"><b>交通</b><small>要買的票</small></a>
+    <a href="#cost" class="extra"><b>費用</b><small>住宿・車票</small></a>
+    <a href="#tips" class="extra"><b>注意</b><small>穿著・行李</small></a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<div class="note info" style="margin-top:20px">
+  <b>怎麼看這一頁</b>
+  上面一排按鈕點一下，就會跳到那一天。每一餐都排好 <b style="display:inline">首選、次選、備案</b>，按「下一間」或左右滑就能換餐廳，綠色標籤會寫素食者能不能吃。每個地點都有「地圖」按鈕，點了會打開 Google 地圖。
+</div>
+
+<!-- ========== DAY 1 ========== -->
+<section class="day" id="d1">
+  <div class="dayhead">
+    <span class="date">12/9</span><span class="wk">星期三</span>
+    <h2>抵達名古屋・名古屋城・大須・燒肉晚餐</h2>
+  </div>
+  <span class="pill p-ngo">住名古屋</span>
+
+  <div class="summary">
+    <h3>今天重點</h3>
+    <ul>
+      <li>12:25 落地，出關＋領行李約 <b>50 分鐘</b>，<b>午餐在機場吃</b></li>
+      <li>名古屋城 <b>16:00 前要入場</b>（16:30 關門），時間比較趕</li>
+      <li>晚餐<b>敘敘苑燒肉，18:00 已訂位（4 人）</b>，<b>17:30 要從大須出發</b></li>
+    </ul>
+  </div>
+
+  <ol class="tl">
+    <li class="move"><div class="t">08:45</div><div class="box"><h4><span class="tag fly">飛機</span>桃園出發 IT 206</h4><p>12:25 抵達中部國際機場（新特麗亞）</p></div></li>
+    <li class="move"><div class="t">12:25</div><div class="box"><h4>入境、領行李、出關</h4><p>4 個人一起，抓 50 分鐘左右</p></div></li>
+    <li class="eat"><div class="t">13:15</div><div class="box"><h4>午餐：機場裡吃</h4><p>吃完順便在名鐵櫃台買好 <b>μSKY 車票</b>。</p><div class="car" data-n="2"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 2</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">機場 4 樓餐廳街（烏龍麵、蕎麥麵店） <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>烏龍麵、蕎麥麵點蔬菜天婦羅或豆皮口味（請不要放肉，湯頭有柴魚）</p><p class="mt">選擇多、坐著吃，最省力</p></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">機場便利商店買飯糰，上車吃 <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>梅子、昆布、豆皮壽司（いなり）</p><p class="mt">趕時間時用</p></div></div></div></div></div></li>
+    <li class="move"><div class="t">14:00</div><div class="box"><h4><span class="tag jr">電車</span>名鐵 μSKY 到名古屋站</h4><p>約 30 分鐘，14:30 左右到。μSKY 全車對號座（車資 ¥890＋座位 ¥360）</p></div></li>
+    <li class="stay"><div class="t">14:40</div><div class="box"><h4>飯店放行李</h4><p>三井花園飯店名古屋 Premier，就在名古屋車站旁。15:00 開始入住，先寄放行李就出門</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mitsui+Garden+Hotel+Nagoya+Premier">地圖</a></div></div></li>
+    <li class="move"><div class="t">14:55</div><div class="box"><h4><span class="tag jr">地鐵</span>名古屋站 → 市役所站</h4><p>東山線到「榮」換名城線到「市役所」，約 20 分鐘。長輩怕累的話搭計程車約 10 分鐘</p></div></li>
+    <li><div class="t">15:20</div><div class="box"><h4>名古屋城</h4><p>屋頂上那對金色的「鯱」（虎頭魚身的神獸）是名古屋的招牌。天守閣因耐震問題不開放，重點看<b>外觀和本丸御殿</b>（金色紙門很漂亮，要脫鞋）。<b>16:00 前一定要入場</b>。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=名古屋城">地圖</a></div></div></li>
+    <li><div class="t">16:45</div><div class="box"><h4>大須商店街</h4><p>地鐵名城線「市役所」到「上前津」約 10 分鐘。有屋頂的老商店街，邊走邊吃。<b>17:30 要離開</b>，才趕得上 18:00 的燒肉。<br><b>累的話這站可以跳過</b>，直接回名古屋站，先回飯店休息再去吃。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=大須商店街">地圖</a></div></div></li>
+    <li class="eat"><div class="t">18:00</div><div class="box"><h4>晚餐：敘敘苑燒肉（已訂位）</h4><p>上前津搭地鐵回名古屋站約 15 分鐘，下車走 3 分鐘。烤網留一角給素食者，<b>先烤蔬菜再烤肉</b>。想分開吃的話看最後一張。</p><div class="car" data-n="4"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 4</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">已訂位</span><div><div class="on">敘敘苑 名古屋名駅店 <span class="tag ok">18:00・4 人</span><span class="tag veg">蔬菜可烤</span></div><p class="vg"><b>素食點：</b>烤蔬菜拼盤、香菇、招牌沙拉、韓式拌菜、泡菜、白飯（冷麵、石鍋拌飯可能有牛肉，先問）</p><p class="mt">名駅 3-15-11 M三DINING BUILDING 9 樓・JR 名古屋站走 3 分鐘・11:30–22:00 最後點餐・<b>全年無休</b>・每人約 ¥8,000–10,000・選特別座敷包廂另收餐費 10%・電話 052-563-8989</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=叙々苑+名古屋名駅店">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">炭火燒肉 一徳 名古屋駅前店 <span class="tag veg">蔬菜可烤</span></div><p class="vg"><b>素食點：</b>烤蔬菜拼盤、沙拉、白飯</p><p class="mt">名古屋站走 2 分鐘・<b>有包廂</b>，一家人坐比較自在・營業時間出發前確認</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=炭火焼肉+一徳+名古屋駅前店">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">燒肉 Jack 吃到飽 名古屋駅前店 <span class="tag veg">蔬菜可烤</span></div><p class="vg"><b>素食點：</b>吃到飽可以一直點蔬菜來烤</p><p class="mt">名古屋站前・每人約 ¥2,980 起，最平價</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=焼肉ジャック+名古屋駅前店">地圖</a></div></div></div><div class="opt"><span class="rk split">分開吃</span><div><div class="on">葷、素分兩間 </div><p class="vg"><b>吃葷：</b>敘敘苑（已訂位，人數要改請打電話）<br><b>吃素：</b>エリックサウス KITTE 名古屋店（南印度咖哩），點菜單上標 vegan 的蔬菜咖哩、豆子咖哩</p><p class="mt">兩間都在名古屋站旁，吃完回飯店會合・エリックサウス營業時間出發前確認</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=叙々苑+名古屋名駅店">敘敘苑地圖</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エリックサウス+KITTE名古屋">咖哩店地圖</a></div></div></div></div></div></div></li>
+    <li class="stay"><div class="t">晚上</div><div class="box"><h4>住：三井花園飯店名古屋 Premier</h4><p>18 樓有免費大浴場（15:00–24:00、06:00–09:00）</p></div></li>
+  </ol>
+</section>
+
+<!-- ========== DAY 2 ========== -->
+<section class="day" id="d2">
+  <div class="dayhead">
+    <span class="date">12/10</span><span class="wk">星期四</span>
+    <h2>吉卜力公園玩到關園</h2>
+  </div>
+  <span class="pill p-ngo">住名古屋</span>
+
+  <div class="summary">
+    <h3>今天重點</h3>
+    <ul>
+      <li><b>門票 QR Code 一定要帶</b>（每個人手機都要能打開，或印出來）</li>
+      <li>玩到 <b>17:00 關園</b>，回到名古屋大約 18:20，晚餐在車站吃</li>
+      <li>園區很大、有坡道，長輩<b>穿好走的鞋</b>，累了就在「吉卜力大倉庫」（室內）休息</li>
+      <li>園內吃的選擇不多，<b>素食的人建議帶飯糰、麵包當備用</b></li>
+    </ul>
+  </div>
+
+  <ol class="tl">
+    <li class="move"><div class="t">08:45</div><div class="box"><h4><span class="tag jr">電車</span>名古屋站 → 吉卜力公園</h4><p>地鐵東山線到「藤が丘」（約 30 分）→ 換磁浮列車 Linimo 到「愛・地球博記念公園」（約 13 分）。全程約 1 小時。</p></div></li>
+    <li><div class="t">10:00</div><div class="box"><h4>吉卜力公園（玩到 17:00 關園）</h4><p>龍貓、天空之城、魔女宅急便……走進電影裡面。入園時間以門票上的時段為準。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ジブリパーク">地圖</a></div></div></li>
+    <li class="eat"><div class="t">12:00</div><div class="box"><h4>午餐：吉卜力公園</h4><div class="car" data-n="2"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 2</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">園內餐廳、輕食攤 <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>麵包、甜點、蔬菜類輕食</p><p class="mt">選擇不多，中午人多要排</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ジブリパーク">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">自己帶的飯糰、麵包 <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>便利商店梅子、昆布飯糰，紅豆麵包</p><p class="mt">出門前在名古屋站便利商店買好</p></div></div></div></div></div></li>
+    <li class="eat"><div class="t">15:00</div><div class="box"><h4>下午找地方坐一下</h4><p>天黑很早（約 16:40 日落），氣溫會掉很快。下午找室內休息、喝熱飲，保留體力玩到最後。</p></div></li>
+    <li class="move"><div class="t">17:00</div><div class="box"><h4><span class="tag jr">電車</span>關園，回名古屋站</h4><p>關園時 Linimo 會排隊，抓 1 小時 15 分鐘左右，<b>約 18:20 到名古屋站</b></p></div></li>
+    <li class="eat"><div class="t">18:30</div><div class="box"><h4>晚餐：名古屋站附近</h4><p>吃完還有力氣，JR 高島屋、地下街開到 20:00 左右。</p><div class="car" data-n="3"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 3</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">エリックサウス KITTE 名古屋店（南印度咖哩） <span class="tag veg">有純素菜單</span></div><p class="vg"><b>素食點：</b>菜單上標 vegan 的蔬菜咖哩、豆子咖哩，配烤餅或米飯；葷食的人點雞肉、羊肉咖哩</p><p class="mt">名古屋站旁 KITTE 名古屋地下 1 樓・走路就到・葷素同桌都能吃</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エリックサウス+KITTE名古屋">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">杏ZU（菜善中華） <span class="tag veg">多數可做純素</span></div><p class="vg"><b>素食點：</b>素擔擔麵、麻婆豆腐、春捲、芝麻豆腐沙拉</p><p class="mt">地鐵櫻通線「丸の内」站走 5 分鐘（名古屋站 2 站）・晚餐 17:30–21:00・週一休・店小，先訂位</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=杏ZU+名古屋+丸の内">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">名古屋站地下街吃名物 <span class="tag veg">鍋邊素可</span></div><p class="vg"><b>素食點：</b>きしめん（扁麵）點蔬菜天婦羅口味；葷食的人吃味噌豬排、鰻魚飯三吃</p><p class="mt">車站 ESCA 地下街，選擇最多</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エスカ地下街+名古屋">地圖</a></div></div></div></div></div></div></li>
+    <li class="stay"><div class="t">晚上</div><div class="box"><h4>住：三井花園飯店名古屋 Premier</h4><p>明天 <b>08:20 出門</b>，去高山<b>只帶一晚的小包</b>，大行李留在房間（房間不退）</p></div></li>
+  </ol>
+</section>
+
+<!-- ========== DAY 3 ========== -->
+<section class="day" id="d3">
+  <div class="dayhead">
+    <span class="date">12/11</span><span class="wk">星期五</span>
+    <h2>搭特急到高山・逛老街</h2>
+  </div>
+  <span class="pill p-tky">住高山</span>
+
+  <div class="summary">
+    <h3>今天重點</h3>
+    <ul>
+      <li><b>只帶一晚的小包</b>，大行李留在名古屋飯店</li>
+      <li>搭 <b>08:43</b> 的特急「ひだ」（<b>車票已訂</b>），<b>08:20 從飯店出發</b></li>
+      <li>10:58 到高山，剛好趕上<b>宮川朝市</b>（中午前收攤）</li>
+      <li>晚餐吃<b>飛驒牛</b>，<b>17:30 前到店</b>：寿々や不能預約，晚了要排隊；多數店 20:00 前後最後點餐</li>
+    </ul>
+  </div>
+
+  <ol class="tl">
+    <li class="move"><div class="t">08:43</div><div class="box"><h4><span class="tag jr">JR</span>特急「ひだ」名古屋 → 高山 <span class="tag ok">已訂位</span></h4><p>10:58 抵達。沿著飛驒川走兩個多小時，本身就是風景，可以在車上吃早餐便當。</p></div></li>
+    <li class="stay"><div class="t">11:05</div><div class="box"><h4>飯店寄放行李</h4><p>飛驒高山美居酒店（Mercure），高山車站走 4 分鐘</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mercure+Hida+Takayama">地圖</a></div></div></li>
+    <li><div class="t">11:20</div><div class="box"><h4>宮川朝市</h4><p>沿著宮川河邊的早市，賣醃菜、味噌、手作小物和水果。<b>大約中午收攤</b>，所以一到就先來。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=宮川朝市">地圖</a></div></div></li>
+    <li class="eat"><div class="t">12:10</div><div class="box"><h4>午餐：高山車站附近</h4><p>從朝市走回車站約 10 分鐘。</p><div class="car" data-n="2"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 2</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">平安樂（中華家常菜） <span class="tag veg">有素食菜單</span></div><p class="vg"><b>素食點：</b><b>素食煎餃、素食拉麵</b>，有英文菜單，可依需求調整</p><p class="mt">車站走 3 分鐘・最新資料顯示改為<b>線上預約制</b>（每時段限 2 人），營業時間和公休日出發前確認</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=平安楽+高山">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">老街邊走邊吃 <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>醬油糰子、五平餅、仙貝、山菜蕎麥麵</p><p class="mt">不想坐下來吃的話，直接進老街</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=飛騨高山+さんまち通り">地圖</a></div></div></div></div></div></div></li>
+    <li><div class="t">13:15</div><div class="box"><h4>飛驒高山老街（三町）</h4><p>江戶時代的木造街屋整條保留到現在。可以吃<b>醬油糰子、五平餅</b>（米做的，素食者也能吃），逛酒藏、雜貨店。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=飛騨高山+さんまち通り">地圖</a></div></div></li>
+    <li class="eat"><div class="t">15:00</div><div class="box"><h4>下午茶：藍花珈琲店</h4><p>老街裡的懷舊咖啡店，走累了坐下來喝咖啡、吃甜點。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=藍花珈琲店+高山">地圖</a></div></div></li>
+    <li class="stay"><div class="t">16:30</div><div class="box"><h4>回飯店休息、泡湯</h4><p>頂樓有室內和露天溫泉，可以一邊泡一邊看高山的景色</p></div></li>
+    <li class="eat"><div class="t">17:30</div><div class="box"><h4>晚餐：飛驒牛</h4><p>從飯店走路 5–15 分鐘。高山多數店 20:00 前後最後點餐，早點去。素食家人可以同桌點蔬菜，也可以分開吃（看最後一張）。</p><div class="car" data-n="4"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 4</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">寿々や（Suzuya，鄉土料理） <span class="tag veg">有素食鍋</span></div><p class="vg"><b>素食點：</b>山菜味噌鍋（約 ¥1,800，可要求做成全素）<br><b>葷食點：</b>飛驒牛朴葉味噌、飛驒牛料理</p><p class="mt">花川町 24，老街附近・約 11:00–14:30、17:00–21:00（20:00 前後最後點餐）・<b>不接受預約</b>，晚餐尖峰常排 30–60 分鐘，<b>17:00 開門就去</b>・公休日出發前確認</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=寿々や+高山">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">丸明 飛騨高山店（精肉店直營燒肉） <span class="tag veg">蔬菜可烤</span></div><p class="vg"><b>素食點：</b>烤蔬菜、白飯<br><b>葷食點：</b>飛驒牛燒肉大皿（4 種部位）、A5 飛驒牛壽喜燒、飛驒牛朴葉燒</p><p class="mt">高山站走 5 分鐘・17:00–21:00（20:30 最後點餐）・<b>全年無休</b>（元旦除外）・網路暫停預約，要訂位請打電話</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=丸明+飛騨高山店">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">京や（160 年古民家） <span class="tag veg">鍋邊素可</span></div><p class="vg"><b>素食點：</b>在郷盛り（約 9 種山菜燉菜）、菇菇鍋（秋冬限定）、朴葉味噌（請不要放牛肉）<br><b>葷食點：</b>飛驒牛網燒</p><p class="mt">高山站走 15 分鐘・晚餐 17:00–20:00・週二休（12/11 週五有開）・電話 0577-34-7660</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=京や+高山">地圖</a></div></div></div><div class="opt"><span class="rk split">分開吃</span><div><div class="on">葷、素分兩間 </div><p class="vg"><b>吃葷：</b>丸明（上面第二間），或<b>味の與平</b>（老街上二之町，飛驒牛御膳，17:00–20:30、20:00 最後點餐，不定休）<br><b>吃素：</b><b>平安樂</b>（車站走 3 分鐘，蔬食套餐約 ¥4,000／人，<b>只能線上預約、每時段限 2 人</b>，晚餐約 19:30 結束），或<b>料亭 角正</b>（寺廟精進料理，<b>一定要預約</b> 0577-32-0174，晚餐約 ¥6,000 起，19:00 前入店）</p><p class="mt">丸明和平安樂都在車站附近，吃完回飯店會合</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=味の与平+高山">味の與平</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=平安楽+高山">平安樂</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=料亭+角正+高山">角正</a></div></div></div></div></div></div></li>
+    <li class="stay"><div class="t">晚上</div><div class="box"><h4>住：飛驒高山美居酒店</h4><p>名古屋的房間保留著，不用退房</p></div></li>
+  </ol>
+
+</section>
+
+<!-- ========== DAY 4 ========== -->
+<section class="day" id="d4">
+  <div class="dayhead">
+    <span class="date">12/12</span><span class="wk">星期六</span>
+    <h2>白川鄉合掌村・晚上回名古屋</h2>
+  </div>
+  <span class="pill p-tky">高山出發</span><span class="pill p-ngo">住名古屋</span><span class="pill p-new">已依新行程調整</span>
+
+  <div class="summary">
+    <h3>今天重點</h3>
+    <ul>
+      <li>車票都訂好了：巴士 <b>09:35 去、14:45 回</b>，JR <b>16:33</b> 回名古屋</li>
+      <li>早上不用趕，<b>09:15 前到高山濃飛巴士中心</b>就好</li>
+      <li>小包包先放<b>高山車站的置物櫃</b>，回程再拿，去合掌村輕鬆走</li>
+      <li>合掌村地上會<b>積雪結冰</b>，一定要穿防滑的鞋、戴手套</li>
+      <li>JR 19:06 到名古屋，<b>晚上只吃晚餐、不再出門</b></li>
+    </ul>
+  </div>
+
+  <ol class="tl">
+    <li class="stay"><div class="t">08:00</div><div class="box"><h4>早餐、退房</h4><p>飯店吃早餐，<b>08:45 退房</b>，小包包帶著走。中午前不太好找東西吃，早餐吃飽一點。</p></div></li>
+    <li class="move"><div class="t">09:00</div><div class="box"><h4>高山濃飛巴士中心</h4><p>就在 JR 高山車站旁，飯店走過去約 5 分鐘。小包包先放<b>車站置物櫃</b>，<b>09:15 前到</b>。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=高山濃飛バスセンター">地圖</a></div></div></li>
+    <li class="move"><div class="t">09:35</div><div class="box"><h4><span class="tag bus">巴士</span>高山 → 白川鄉 <span class="tag ok">已訂位</span></h4><p>10:25 抵達白川鄉巴士總站，車程約 50 分鐘。</p></div></li>
+    <li><div class="t">10:30</div><div class="box"><h4>走進合掌村</h4><p>世界遺產，像雙手合十形狀的大茅草屋頂。先在村子裡拍雪景，順路走到和田家。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=白川郷+荻町合掌集落">地圖</a></div></div></li>
+    <li><div class="t">10:45</div><div class="box"><h4>和田家</h4><p>村裡最大的合掌屋，可以進去看屋內和二樓的屋頂結構。9:00–17:00，門票 ¥400。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=和田家+白川郷">地圖</a></div></div></li>
+    <li class="eat"><div class="t">11:20</div><div class="box"><h4>午餐：合掌村</h4><p>合掌村<b>沒有素食專門店</b>，鍋邊素點豆腐、山菜類。週六中午會排隊，いろり 14:00 就關，<b>11:30 前入店</b>。</p><div class="car" data-n="3"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 3</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">いろり（圍爐裏） <span class="tag veg">鍋邊素可</span></div><p class="vg"><b>素食點：</b><b>烤豆腐定食（焼豆腐定食）</b>、朴葉味噌定食（請不要放肉）</p><p class="mt">10:00–14:00・不定休・每人約 ¥1,000–2,000・店家沒有素食菜單，湯頭有柴魚</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=いろり+白川郷">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">お食事処 合掌 <span class="tag veg">鍋邊素可</span></div><p class="vg"><b>素食點：</b>山菜山藥泥蓋飯（山かけ丼），有竹筍、蕨菜</p><p class="mt">約 10:00–16:00</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=お食事処+合掌+白川郷">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">深山豆富店（外帶點心） <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>豆腐三明治、豆渣點心、豆腐麵包</p><p class="mt">人多排不到時，買來墊肚子</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=深山豆富店+白川郷">地圖</a></div></div></div></div></div></div></li>
+    <li><div class="t">12:30</div><div class="box"><h4>荻町城跡展望台（搭接駁車上去）</h4><p>看合掌村全景的地方。<b>冬天步道可能因積雪封閉</b>，請搭和田家附近的展望台接駁小巴（約 20 分鐘一班，車資約 ¥200–300，上車付現）。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=荻町城跡展望台">地圖</a></div></div></li>
+    <li class="eat"><div class="t">13:20</div><div class="box"><h4>古民家咖啡：落人</h4><p>在合掌屋裡喝咖啡，杯子可以自己挑。有<b>紅豆湯（ぜんざい，可續）</b>，素食者也能吃。<b>14:15 一定要離開</b>。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=喫茶+落人+白川郷">地圖</a></div></div></li>
+    <li class="move"><div class="t">14:15</div><div class="box"><h4>走回白川鄉巴士總站</h4><p>雪地走路慢，抓 15 分鐘，<b>14:30 到站</b>。</p></div></li>
+    <li class="move"><div class="t">14:45</div><div class="box"><h4><span class="tag bus">巴士</span>白川鄉 → 高山 <span class="tag ok">已訂位</span></h4><p>15:35 抵達高山。</p></div></li>
+    <li><div class="t">15:40</div><div class="box"><h4>高山車站：拿行李、買便當</h4><p>離火車還有約 1 小時：到置物櫃拿行李，買車上吃的便當和高山伴手禮（醬油仙貝、飛驒蘋果點心）。<b>16:20 進月台</b>。<br>高山陣屋 16:00 就停止入場，這天來不及；想去的話，12/11 下午逛老街時順路去。</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=高山駅">地圖</a></div></div></li>
+    <li class="move"><div class="t">16:33</div><div class="box"><h4><span class="tag jr">JR</span>特急「ひだ」高山 → 名古屋 <span class="tag ok">已訂位</span></h4><p>19:06 抵達名古屋。在車上吃便當也可以。</p></div></li>
+    <li class="eat"><div class="t">19:15</div><div class="box"><h4>晚餐：名古屋站</h4><p>今天很累，車站裡吃完就回飯店泡湯。</p><div class="car" data-n="3"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 3</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">エリックサウス KITTE 名古屋店（南印度咖哩） <span class="tag veg">有純素菜單</span></div><p class="vg"><b>素食點：</b>vegan 蔬菜咖哩、豆子咖哩</p><p class="mt">KITTE 名古屋地下 1 樓・下車走路就到</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エリックサウス+KITTE名古屋">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">名古屋站地下街吃名物 <span class="tag veg">鍋邊素可</span></div><p class="vg"><b>素食點：</b>きしめん點蔬菜天婦羅口味；葷食的人吃鰻魚飯三吃、味噌豬排</p><p class="mt">ESCA 地下街</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エスカ地下街+名古屋">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">客美多咖啡（コメダ） <span class="tag veg">素食可</span></div><p class="vg"><b>素食點：</b>雞蛋三明治、小倉紅豆吐司、焗烤</p><p class="mt">吃輕一點的選擇</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=コメダ珈琲店+名古屋駅">地圖</a></div></div></div></div></div></div></li>
+    <li class="stay"><div class="t">晚上</div><div class="box"><h4>住：三井花園飯店名古屋 Premier</h4><p>回到原本的房間</p></div></li>
+  </ol>
+
+  <details>
+    <summary>跟原本 PDF 行程比，改了什麼？</summary>
+    <div class="in">
+      <ul>
+        <li><b>落人咖啡改到午餐後</b>：它 11:30 才開門，原本排 09:22 會撲空。</li>
+        <li><b>先逛村子、和田家、展望台，再吃午餐</b>：早上人少、路線不回頭；いろり 14:00 就關，提早吃比較保險。</li>
+        <li><b>展望台改搭接駁車</b>：冬天步道可能封閉，長輩走雪坡也危險。</li>
+        <li><b>照實際訂到的車票重排</b>：巴士 09:35 去、14:45 回（15:35 到高山），JR 16:33。巴士到站後還有約 1 小時才搭火車，雪天巴士小誤點也來得及。</li>
+        <li><b>榮的夜景拿掉</b>：19:06 才回到名古屋，今天又從 07:30 走到晚上，長輩會累。綠洲 21、電視塔改到 12/13 白天逛榮的時候順便看。</li>
+      </ul>
+    </div>
+  </details>
+  <div class="note warn">
+    <b>下雪時的備案</b>
+    高速公路下大雪時巴士可能延誤或停駛，巴士晚到超過 1 小時就趕不上 16:33。當天早上先看濃飛巴士官網公告；萬一錯過 16:33，後面還有 17:33（20:02 到名古屋）和 18:41（21:03 到）的ひだ，要到車站窗口改票。
+  </div>
+</section>
+
+<!-- ========== DAY 5 ========== -->
+<section class="day" id="d5">
+  <div class="dayhead">
+    <span class="date">12/13</span><span class="wk">星期日</span>
+    <h2>喫茶早餐・榮逛街・買伴手禮・回家</h2>
+  </div>
+  <span class="pill p-ngo">名古屋</span>
+
+  <div class="summary">
+    <h3>今天重點</h3>
+    <ul>
+      <li><b>06:50 出門</b>，7:00 開門就到 KAKO 喫茶，不用排隊</li>
+      <li>退房後行李<b>寄放飯店</b>，輕鬆去榮逛街</li>
+      <li>伴手禮<b>最後在名古屋站買</b>，不用提著逛街</li>
+      <li><b>16:30 回飯店拿行李</b>，17:00 搭車去機場</li>
+    </ul>
+  </div>
+
+  <ol class="tl">
+    <li class="eat"><div class="t">07:00</div><div class="box"><h4>早餐：コーヒーハウス KAKO 花車本店</h4><p>開了 50 多年的名古屋老喫茶，從飯店走路約 8 分鐘。<b>每天 7:00 開門，週日也有開</b>，平常會排隊，開門就到最好。<br>招牌是加 ¥400 的<b>「シャンティルージュスペシャル」</b>（水果鮮奶油吐司），點飲料就附早餐，到 11:00。素食者也能吃。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=コーヒーハウスかこ+花車本店">地圖</a></div></div></li>
+    <li class="stay"><div class="t">08:30</div><div class="box"><h4>回飯店泡湯、整理行李</h4><p>大浴場開到 09:00</p></div></li>
+    <li class="stay"><div class="t">10:00</div><div class="box"><h4>退房，行李寄放飯店</h4></div></li>
+    <li class="move"><div class="t">10:15</div><div class="box"><h4><span class="tag jr">地鐵</span>名古屋站 → 榮</h4><p>東山線 2 站，約 5 分鐘</p></div></li>
+    <li><div class="t">10:30</div><div class="box"><h4>榮商圈逛街</h4><p>百貨公司集中在這一區，都有座位和廁所，長輩逛起來比較輕鬆：<br>・<b>松坂屋名古屋店</b>（最大，10:00 開）<br>・<b>名古屋三越 榮店</b>、<b>LACHIC</b>（年輕品牌）<br>・<b>綠洲 21</b>「水之宇宙船」和<b>名古屋電視塔（MIRAI TOWER）</b>就在旁邊，白天也可以上去看看</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=松坂屋名古屋店">松坂屋</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=オアシス21">綠洲 21</a></div></div></li>
+    <li class="eat"><div class="t">12:30</div><div class="box"><h4>午餐：榮</h4><div class="car" data-n="3"><div class="carbar"><button class="cbtn prev" type="button" aria-label="上一間">‹ 上一間</button><span class="cnt"><b class="ci">1</b> / 3</span><button class="cbtn next" type="button" aria-label="下一間">下一間 ›</button></div><div class="opts"><div class="opt"><span class="rk r1">首選</span><div><div class="on">百貨公司餐廳樓層（松坂屋、三越） <span class="tag veg">選擇多</span></div><p class="vg"><b>素食點：</b>每家店門口都有樣品和菜單，用日文卡問店員最方便</p><p class="mt">葷素都好找，有座位、廁所，長輩最輕鬆</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=松坂屋名古屋店">地圖</a></div></div></div><div class="opt"><span class="rk r2">次選</span><div><div class="on">名古屋東急飯店「モンマルトル」 <span class="tag veg">植物性菜單</span></div><p class="vg"><b>素食點：</b>大豆肉義大利麵、大豆肉咖哩</p><p class="mt">榮站走 5 分鐘・飯店餐廳，坐得舒服・資料較舊，出發前確認</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=名古屋東急ホテル">地圖</a></div></div></div><div class="opt"><span class="rk r3">備案</span><div><div class="on">エリックサウス（回名古屋站再吃） <span class="tag veg">有純素菜單</span></div><p class="vg"><b>素食點：</b>vegan 蔬菜咖哩</p><p class="mt">想早點回車站買伴手禮時</p><div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=エリックサウス+KITTE名古屋">地圖</a></div></div></div></div></div></div></li>
+    <li class="move"><div class="t">14:30</div><div class="box"><h4><span class="tag jr">地鐵</span>回名古屋站</h4></div></li>
+    <li><div class="t">14:45</div><div class="box"><h4>名古屋站買伴手禮</h4><p><b>JR 名古屋高島屋 地下 1 樓</b>和車站裡的<b>Grand Kiosk</b>，名古屋名產幾乎都買得到，買完直接回飯店拿行李。</p>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ジェイアール名古屋タカシマヤ">地圖</a><a class="btn g" href="#gifts">伴手禮清單</a></div></div></li>
+    <li class="stay"><div class="t">16:30</div><div class="box"><h4>回飯店拿行李</h4></div></li>
+    <li class="move"><div class="t">17:00</div><div class="box"><h4><span class="tag jr">電車</span>名鐵 μSKY 到機場</h4><p>約 30 分鐘，17:30 到機場，提早 2 小時報到</p></div></li>
+    <li class="move"><div class="t">19:40</div><div class="box"><h4><span class="tag fly">飛機</span>IT 207 回台灣</h4><p>22:15 抵達桃園</p></div></li>
+  </ol>
+
+  <div class="rest" id="gifts" style="margin-top:18px">
+    <h4>名古屋伴手禮清單</h4>
+    <dl>
+      <dt>素食可</dt><dd>
+        ・<b>青柳總本家</b>：ういろう（外郎糕）、青蛙饅頭<br>
+        ・<b>兩口屋是清</b>：千なり（銅鑼燒）等和菓子<br>
+        ・<b>なごやん</b>：名古屋人從小吃到大的小饅頭</dd>
+      <dt>葷食</dt><dd>
+        ・<b>坂角總本舖「ゆかり」</b>：名古屋最有名的蝦餅<br>
+        ・味噌豬排醬、手羽先口味零食</dd>
+      <dt>注意</dt><dd>和菓子保存期限短，送人前看一下日期</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== 吃素小幫手 ========== -->
+<section class="day" id="veg">
+  <div class="dayhead"><h2 style="font-size:30px">吃素小幫手</h2></div>
+  <div class="note tip">
+    <b>先了解日本的素食</b>
+    日本料理的湯頭幾乎都用<b>柴魚</b>熬，連烏龍麵、味噌湯都是。我們家是<b>鍋邊素</b>，高湯可以接受，只要請店家<b>「不要放肉」</b>就好。每一餐的餐廳選項都寫在當天的行程裡。
+  </div>
+  <h3 class="area">給店員看的日文卡</h3>
+  <div class="cards">
+    <div class="jcard" data-ja="私はベジタリアンです。&lt;br&gt;お肉とお魚は抜いてください。&lt;br&gt;（だしは大丈夫です）">
+      <div class="zh">我吃素，請不要放肉和魚（高湯沒關係）</div>
+      <div class="ja">私はベジタリアンです。お肉とお魚は抜いてください。（だしは大丈夫です）</div>
+      <div class="hint">點一下放大給店員看</div>
+    </div>
+    <div class="jcard" data-ja="これにお肉は&lt;br&gt;入っていますか？">
+      <div class="zh">這道菜裡面有肉嗎？</div>
+      <div class="ja">これにお肉は入っていますか？</div>
+      <div class="hint">點一下放大給店員看</div>
+    </div>
+    <div class="jcard" data-ja="野菜焼きの盛り合わせを&lt;br&gt;お願いします。">
+      <div class="zh">（燒肉店）請給我烤蔬菜拼盤</div>
+      <div class="ja">野菜焼きの盛り合わせをお願いします。</div>
+      <div class="hint">點一下放大給店員看</div>
+    </div>
+    <div class="jcard" data-ja="ベジタリアン向けの&lt;br&gt;メニューはありますか？">
+      <div class="zh">有素食的菜單嗎？</div>
+      <div class="ja">ベジタリアン向けのメニューはありますか？</div>
+      <div class="hint">點一下放大給店員看</div>
+    </div>
+  </div>
+
+  <div class="note info">
+    <b>到處都買得到的素食備案</b>
+    便利商店飯糰：<b>梅子（梅）、昆布、紅豆飯（赤飯）、豆皮壽司（いなり）</b>。麵包店的紅豆麵包、菠蘿麵包也都沒有肉。
+  </div>
+  <p style="font-size:15px;color:var(--sub)">※ 營業時間、公休日是出發前查到的資料，日本小店常有臨時公休，去之前請再用 Google 地圖確認一次。</p>
+</section>
+
+<!-- ========== 住宿・費用・須知 ========== -->
+<!-- ========== 住宿 ========== -->
+<section class="day" id="stay">
+  <div class="dayhead"><h2 style="font-size:30px">住宿</h2></div>
+  <div class="stay2">
+    <div class="rest">
+      <span class="pill p-ngo">名古屋・4 晚</span>
+      <h4 style="margin-top:6px">Mitsui Garden Hotel Nagoya Premier</h4>
+      <div class="jp">三井花園飯店名古屋 Premier</div>
+      <dl>
+        <dt>哪幾晚</dt><dd>12/9、12/10、12/11、12/12（連續 4 晚，12/11 人在高山，房間保留不退）</dd>
+        <dt>特色</dt><dd>JR 名古屋站旁，房間都在 19 樓以上</dd>
+        <dt>大浴場</dt><dd>18 樓，免費，15:00–24:00、06:00–09:00</dd>
+      </dl>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mitsui+Garden+Hotel+Nagoya+Premier">地圖</a></div>
+    </div>
+    <div class="rest">
+      <span class="pill p-tky">高山・1 晚</span>
+      <h4 style="margin-top:6px">Mercure Hida Takayama</h4>
+      <div class="jp">飛驒高山美居酒店</div>
+      <dl>
+        <dt>哪一晚</dt><dd>12/11</dd>
+        <dt>特色</dt><dd>高山車站走 4 分鐘</dd>
+        <dt>溫泉</dt><dd>頂樓有室內和露天溫泉</dd>
+      </dl>
+      <div class="btns"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mercure+Hida+Takayama">地圖</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 交通 ========== -->
+<section class="day" id="trans">
+  <div class="dayhead"><h2 style="font-size:30px">交通與車票</h2></div>
+  <p style="margin-top:0;color:var(--sub)">下面這些車都要<b style="color:var(--ink)">事先買票或劃位</b>，標「已訂」的已經訂好。</p>
+  <table class="cost">
+    <tr><td><b>12/9</b>　名鐵 μSKY<br>機場 → 名古屋站，約 14:00</td><td>對號座</td></tr>
+    <tr><td><b>12/11</b>　JR 特急ひだ<br>名古屋 08:43 → 高山 10:58</td><td><b>已訂</b></td></tr>
+    <tr><td><b>12/12</b>　濃飛巴士<br>高山 09:35 → 白川鄉 10:25</td><td><b>已訂</b></td></tr>
+    <tr><td><b>12/12</b>　濃飛巴士<br>白川鄉 14:45 → 高山 15:35</td><td><b>已訂</b></td></tr>
+    <tr><td><b>12/12</b>　JR 特急ひだ<br>高山 16:33 → 名古屋 19:06</td><td><b>已訂</b></td></tr>
+    <tr><td><b>12/13</b>　名鐵 μSKY<br>名古屋站 → 機場，約 17:00</td><td>對號座</td></tr>
+  </table>
+</section>
+
+<!-- ========== 費用 ========== -->
+<section class="day" id="cost">
+  <div class="dayhead"><h2 style="font-size:30px">費用</h2></div>
+  <h3 class="area" style="margin-top:0">住宿（已訂）</h3>
+  <table class="cost">
+    <tr><td>名古屋 4 晚</td><td>¥191,353</td></tr>
+    <tr><td>高山 1 晚</td><td>¥62,200</td></tr>
+    <tr class="sum"><td>合計（日幣）</td><td>¥253,553</td></tr>
+    <tr class="sum"><td>合計（台幣）</td><td>NT$51,135</td></tr>
+    <tr><td>每人每晚（4 人）</td><td>NT$3,196</td></tr>
+  </table>
+  <h3 class="area">交通（每人）</h3>
+  <table class="cost">
+    <tr><td>濃飛巴士 高山 ⇄ 白川鄉（來回）</td><td>¥5,800</td></tr>
+    <tr><td>名鐵 μSKY（單程，含座位）</td><td>¥1,250</td></tr>
+  </table>
+  <p style="font-size:15px;color:var(--sub)">※ 濃飛巴士 2026 年 12 月起單程 ¥2,900。JR 特急票價以購票時為準。</p>
+</section>
+
+<!-- ========== 注意事項 ========== -->
+<section class="day" id="tips">
+  <div class="dayhead"><h2 style="font-size:30px">出發前注意事項</h2></div>
+
+  <h3 class="area" style="margin-top:0">天氣與穿著</h3>
+  <div class="note tip" style="margin-top:0">
+    <ul>
+      <li>名古屋約 5–12°C；高山、白川鄉清晨可能 <b>0°C 以下、會下雪</b></li>
+      <li><b>厚外套、圍巾、手套、毛帽</b></li>
+      <li><b>防滑防水的鞋</b>：白川鄉 12 月常有積雪結冰</li>
+    </ul>
+  </div>
+
+  <h3 class="area">行李</h3>
+  <div class="note info" style="margin-top:0">
+    <ul>
+      <li>12/11–12/12 去高山<b>只帶一晚的小包</b>，大行李留在名古屋飯店</li>
+      <li>暖暖包、保濕乳液、常備藥</li>
+      <li>吉卜力公園的<b>門票 QR Code</b></li>
+    </ul>
+  </div>
+
+  <h3 class="area">現金</h3>
+  <div class="note info" style="margin-top:0">
+    白川鄉的小店、展望台接駁車<b>只收現金</b>，身上留一些日幣。
+  </div>
+
+  <h3 class="area">緊急電話</h3>
+  <table class="cost">
+    <tr><td>報警</td><td>110</td></tr>
+    <tr><td>救護車、消防</td><td>119</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer><div class="wrap">名古屋・高山 五天四夜　2026/12/9 – 12/13</div></footer>
+
+<div id="overlay" role="dialog" aria-modal="true">
+  <button class="close" type="button">關閉</button>
+  <div class="ja" id="ovtext"></div>
+</div>
+
+<script>
+
+// 餐廳左右切換
+document.querySelectorAll('.car').forEach(function(c){
+  var box=c.querySelector('.opts'),n=+c.dataset.n,ci=c.querySelector('.ci'),
+      pv=c.querySelector('.prev'),nx=c.querySelector('.next');
+  function idx(){return Math.round(box.scrollLeft/box.clientWidth);}
+  function upd(){var i=idx();ci.textContent=i+1;box.style.height=box.children[i].offsetHeight+'px';pv.disabled=i<=0;nx.disabled=i>=n-1;}
+  function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));box.scrollTo({left:i*box.clientWidth,behavior:'smooth'});}
+  pv.addEventListener('click',function(){go(-1);});
+  nx.addEventListener('click',function(){go(1);});
+  box.addEventListener('scroll',function(){clearTimeout(box._t);box._t=setTimeout(upd,60);},{passive:true});
+  upd();
+  window.addEventListener('resize',upd);
+});
+
+// 日文卡放大
+var ov=document.getElementById('overlay'),ovt=document.getElementById('ovtext');
+document.querySelectorAll('.jcard').forEach(function(c){
+  c.addEventListener('click',function(){ovt.innerHTML=c.getAttribute('data-ja');ov.classList.add('show');});
+});
+ov.addEventListener('click',function(){ov.classList.remove('show');});
+
+// 導覽列：捲到哪一天就亮哪一天
+var links=[].slice.call(document.querySelectorAll('nav.days a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+function mark(){
+  var y=window.scrollY+120,idx=-1;
+  secs.forEach(function(s,i){if(s && s.offsetTop<=y) idx=i;});
+  links.forEach(function(a,i){a.classList.toggle('on',i===idx);});
+  if(idx>=0){var a=links[idx],bar=a.parentNode;
+    if(a.offsetLeft<bar.scrollLeft||a.offsetLeft+a.offsetWidth>bar.scrollLeft+bar.clientWidth){bar.scrollLeft=a.offsetLeft-16;}}
+}
+window.addEventListener('scroll',mark,{passive:true});mark();
+
+// 旅行期間自動跳到今天
+(function(){
+  var d=new Date(),key=(d.getMonth()+1)+'/'+d.getDate();
+  var map={'12/9':'d1','12/10':'d2','12/11':'d3','12/12':'d4','12/13':'d5'};
+  if(d.getFullYear()===2026 && map[key] && !location.hash){
+    setTimeout(function(){document.getElementById(map[key]).scrollIntoView();},50);
+  }
+})();
+</script>
+</body>
+</html>
